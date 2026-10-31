@@ -1,0 +1,1 @@
+export const event = { name: 'Fórum Juvenil de Literacia Digital e Cidadania Global', date: '5 e 6 de Dezembro de 2026', email: 'adcsa.org@gmail.com', phone: '+244 923 414 737' };
