@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      exhibitor_registrations: {
+        Row: {
+          category: string
+          consent: boolean
+          contact_name: string
+          created_at: string
+          description: string
+          email: string
+          id: string
+          needs: string
+          organization: string
+          phone: string
+          reference: string
+          status: string
+          website: string
+        }
+        Insert: {
+          category: string
+          consent: boolean
+          contact_name: string
+          created_at?: string
+          description: string
+          email: string
+          id?: string
+          needs?: string
+          organization: string
+          phone: string
+          reference: string
+          status?: string
+          website?: string
+        }
+        Update: {
+          category?: string
+          consent?: boolean
+          contact_name?: string
+          created_at?: string
+          description?: string
+          email?: string
+          id?: string
+          needs?: string
+          organization?: string
+          phone?: string
+          reference?: string
+          status?: string
+          website?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
