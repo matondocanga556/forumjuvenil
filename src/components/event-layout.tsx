@@ -1,0 +1,11 @@
+import { Link } from '@tanstack/react-router';
+import { useState, type ReactNode } from 'react';
+import { Menu, X, ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import logo from '@/assets/official-logo.webp.asset.json';
+import partners from '@/assets/official-partners.webp.asset.json';
+import { event } from '@/lib/event';
+export function EventLayout({ children }: { children: ReactNode }) {
+ const [open, setOpen] = useState(false);
+ return <><header className="site-header"><div className="page-width flex items-center justify-between gap-6"><Link to="/" aria-label="Página inicial"><img className="brand-logo" src={logo.url} alt={event.name}/></Link><nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal"><a href="/#forum">O Fórum</a><a href="/#programa">Programa</a><Link to="/expositores">Expositores</Link><a href="/#parceiros">Parceiros</a><Button asChild><Link to="/expositores">Quero expor <ArrowUpRight/></Link></Button></nav><Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</Button></div>{open && <nav className="mobile-nav" aria-label="Navegação móvel"><a href="/#forum" onClick={() => setOpen(false)}>O Fórum</a><a href="/#programa" onClick={() => setOpen(false)}>Programa</a><Link to="/expositores" onClick={() => setOpen(false)}>Expositores e inscrição</Link><a href="/#parceiros" onClick={() => setOpen(false)}>Parceiros</a></nav>}</header><main>{children}</main><section id="parceiros" className="partner-band"><div className="page-width"><p className="eyebrow text-muted-foreground">JUNTOS, PELO FUTURO DIGITAL</p><img src={partners.url} alt="Realização: ADCSA. Parceiros: EKTUS e PFRA. Apoio: Governo de Angola." className="partner-logos"/></div></section><footer><div className="page-width footer-main"><div><strong>TECNOLOGIA HOJE.</strong><p>Uma Angola mais justa amanhã.</p></div><div className="footer-contacts"><a href={`mailto:${event.email}`}><Mail size={16}/>{event.email}</a><a href="tel:+244923414737"><Phone size={16}/>{event.phone}</a></div></div><div className="page-width footer-bottom"><span>© 2026 Fórum Juvenil · ADCSA</span><Link to="/privacidade">Privacidade</Link></div></footer></>;
+}
