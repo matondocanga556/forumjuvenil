@@ -7,7 +7,7 @@ import { EventLayout } from '@/components/event-layout';
 import { registrationSchema } from '@/lib/registration-schema';
 import { submitRegistration } from '@/lib/registration.functions';
 import { event } from '@/lib/event';
-import background from '@/assets/luanda.webp.asset.json';
+import background from '@/assets/luanda.webp';
 export const Route = createFileRoute('/expositores')({ head: () => ({ meta: [{ title: 'Expositores e inscrição | Fórum Juvenil 2026' }, { name: 'description', content: 'Apresente a sua organização na Feira Digital e de Inovação. Candidate-se como expositor do Fórum Juvenil 2026.' }, { property: 'og:title', content: 'Expositores | Fórum Juvenil 2026' }, { property: 'og:description', content: 'Inscrição de expositores na Feira Digital e de Inovação.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Exhibitors });
 function Exhibitors() {
  const submit = useServerFn(submitRegistration);

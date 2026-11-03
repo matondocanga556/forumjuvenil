@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight, ArrowRight, CalendarDays, ShieldCheck, MessageCircle, Cpu, Lightbulb, Mic2, Users, MoveDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EventLayout } from '@/components/event-layout';
-import hero from '@/assets/forum-hero.webp.asset.json';
+import hero from '@/assets/forum-hero.webp';
 import { event } from '@/lib/event';
 export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: 'Fórum Juvenil 2026 | Literacia Digital e Cidadania Global' }, { name: 'description', content: 'Jovens conectados, informados e responsáveis para um futuro digital inclusivo. 5 e 6 de Dezembro de 2026. Conheça o Fórum e candidate-se como expositor.' }, { property: 'og:title', content: 'Fórum Juvenil de Literacia Digital e Cidadania Global 2026' }, { property: 'og:description', content: 'Tecnologia hoje. Uma Angola mais justa amanhã. 5 e 6 de Dezembro de 2026.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Index });
 function Index() {

@@ -2,8 +2,8 @@ import { Link } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
 import { Menu, X, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import logo from '@/assets/official-logo.webp.asset.json';
-import partners from '@/assets/official-partners.webp.asset.json';
+import logo from '@/assets/official-logo.webp';
+import partners from '@/assets/official-partners.webp';
 import { event } from '@/lib/event';
 export function EventLayout({ children }: { children: ReactNode }) {
  const [open, setOpen] = useState(false);
