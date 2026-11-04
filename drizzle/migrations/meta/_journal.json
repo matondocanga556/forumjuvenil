@@ -8,6 +8,13 @@
       "when": 1793440097922,
       "tag": "0000_exhibitor_registrations",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793778966259,
+      "tag": "0001_participant_and_sponsor_forms",
+      "breakpoints": true
     }
   ]
 }
