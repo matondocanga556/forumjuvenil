@@ -1,5 +1,7 @@
 # Site oficial do Fórum
-- [ ] Ligar candidaturas ao Google Sheets e verificar envio completo — bloqueado: Google Drive sem espaço; aguarda libertação de espaço ou indicação de uma folha existente.
+- [ ] Actualizar conteúdo, programa, parceiros e níveis de patrocínio conforme os anexos, sem venda de stands nem local.
+- [ ] Implementar e verificar inscrições de participantes e pedidos de patrocínio privados.
+- [ ] Verificar a conta Google e ligar os novos formulários ao Sheets, mantendo cópia privada.
 - [ ] Criar o site com a identidade da arte final, sem local.
 - [ ] Criar formulário público de inscrição para expositores com armazenamento privado.
 - [ ] Verificar envio, confirmação e visualização em computador e telemóvel.
