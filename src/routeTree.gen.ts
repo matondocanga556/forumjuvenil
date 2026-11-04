@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExpositoresRouteImport } from './routes/expositores'
+import { Route as InscricaoRouteImport } from './routes/inscricao'
+import { Route as ParceirosRouteImport } from './routes/parceiros'
+import { Route as PatrocinioRouteImport } from './routes/patrocinio'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ProgramaRouteImport } from './routes/programa'
+import { Route as SobreRouteImport } from './routes/sobre'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +28,110 @@ const ExpositoresRoute = ExpositoresRouteImport.update({
   path: '/expositores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InscricaoRoute = InscricaoRouteImport.update({
+  id: '/inscricao',
+  path: '/inscricao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParceirosRoute = ParceirosRouteImport.update({
+  id: '/parceiros',
+  path: '/parceiros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatrocinioRoute = PatrocinioRouteImport.update({
+  id: '/patrocinio',
+  path: '/patrocinio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramaRoute = ProgramaRouteImport.update({
+  id: '/programa',
+  path: '/programa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/expositores': typeof ExpositoresRoute
+  '/inscricao': typeof InscricaoRoute
+  '/parceiros': typeof ParceirosRoute
+  '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/programa': typeof ProgramaRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/expositores': typeof ExpositoresRoute
+  '/inscricao': typeof InscricaoRoute
+  '/parceiros': typeof ParceirosRoute
+  '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/programa': typeof ProgramaRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/expositores': typeof ExpositoresRoute
+  '/inscricao': typeof InscricaoRoute
+  '/parceiros': typeof ParceirosRoute
+  '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/programa': typeof ProgramaRoute
+  '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/expositores' | '/privacidade'
+  fullPaths:
+    | '/'
+    | '/expositores'
+    | '/inscricao'
+    | '/parceiros'
+    | '/patrocinio'
+    | '/privacidade'
+    | '/programa'
+    | '/sobre'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/expositores' | '/privacidade'
-  id: '__root__' | '/' | '/expositores' | '/privacidade'
+  to:
+    | '/'
+    | '/expositores'
+    | '/inscricao'
+    | '/parceiros'
+    | '/patrocinio'
+    | '/privacidade'
+    | '/programa'
+    | '/sobre'
+  id:
+    | '__root__'
+    | '/'
+    | '/expositores'
+    | '/inscricao'
+    | '/parceiros'
+    | '/patrocinio'
+    | '/privacidade'
+    | '/programa'
+    | '/sobre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExpositoresRoute: typeof ExpositoresRoute
+  InscricaoRoute: typeof InscricaoRoute
+  ParceirosRoute: typeof ParceirosRoute
+  PatrocinioRoute: typeof PatrocinioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ProgramaRoute: typeof ProgramaRoute
+  SobreRoute: typeof SobreRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +150,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpositoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inscricao': {
+      id: '/inscricao'
+      path: '/inscricao'
+      fullPath: '/inscricao'
+      preLoaderRoute: typeof InscricaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parceiros': {
+      id: '/parceiros'
+      path: '/parceiros'
+      fullPath: '/parceiros'
+      preLoaderRoute: typeof ParceirosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patrocinio': {
+      id: '/patrocinio'
+      path: '/patrocinio'
+      fullPath: '/patrocinio'
+      preLoaderRoute: typeof PatrocinioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programa': {
+      id: '/programa'
+      path: '/programa'
+      fullPath: '/programa'
+      preLoaderRoute: typeof ProgramaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExpositoresRoute: ExpositoresRoute,
+  InscricaoRoute: InscricaoRoute,
+  ParceirosRoute: ParceirosRoute,
+  PatrocinioRoute: PatrocinioRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ProgramaRoute: ProgramaRoute,
+  SobreRoute: SobreRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

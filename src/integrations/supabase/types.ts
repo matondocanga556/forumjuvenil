@@ -62,6 +62,111 @@ export type Database = {
         }
         Relationships: []
       }
+      participant_registrations: {
+        Row: {
+          consent: boolean
+          contest: boolean
+          created_at: string
+          email: string
+          full_name: string
+          hackathon: boolean
+          id: string
+          institution: string
+          newsletter: boolean
+          phone: string
+          profile: string
+          province: string
+          reference: string
+          sheets_error: string | null
+          sheets_synced_at: string | null
+          workshops: string[]
+          youth_network: boolean
+        }
+        Insert: {
+          consent: boolean
+          contest?: boolean
+          created_at?: string
+          email: string
+          full_name: string
+          hackathon?: boolean
+          id?: string
+          institution?: string
+          newsletter?: boolean
+          phone: string
+          profile: string
+          province: string
+          reference: string
+          sheets_error?: string | null
+          sheets_synced_at?: string | null
+          workshops?: string[]
+          youth_network?: boolean
+        }
+        Update: {
+          consent?: boolean
+          contest?: boolean
+          created_at?: string
+          email?: string
+          full_name?: string
+          hackathon?: boolean
+          id?: string
+          institution?: string
+          newsletter?: boolean
+          phone?: string
+          profile?: string
+          province?: string
+          reference?: string
+          sheets_error?: string | null
+          sheets_synced_at?: string | null
+          workshops?: string[]
+          youth_network?: boolean
+        }
+        Relationships: []
+      }
+      sponsorship_requests: {
+        Row: {
+          consent: boolean
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          level: string
+          message: string
+          organization: string
+          phone: string
+          reference: string
+          sheets_error: string | null
+          sheets_synced_at: string | null
+        }
+        Insert: {
+          consent: boolean
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          level: string
+          message: string
+          organization: string
+          phone: string
+          reference: string
+          sheets_error?: string | null
+          sheets_synced_at?: string | null
+        }
+        Update: {
+          consent?: boolean
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          level?: string
+          message?: string
+          organization?: string
+          phone?: string
+          reference?: string
+          sheets_error?: string | null
+          sheets_synced_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
