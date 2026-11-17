@@ -7,4 +7,4 @@
 - [ ] Criar formulário público de inscrição para expositores com armazenamento privado.
 - [ ] Verificar envio, confirmação e visualização em computador e telemóvel.
 - [ ] Actualizar as quatro artes existentes retirando o local.
-- [ ] Produzir segunda ronda: contagem decrescente, hackathon, feira digital, parceiros e stories.
+- [ ] Produzir segunda ronda: contagem decrescente, hackathon, feira digital, parceiros e stories.- [ ] Após fechar as artes finais, entregar versões editáveis (camadas separadas) de todas.
