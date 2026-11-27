@@ -27,10 +27,7 @@ function Partners() {
         <div className="institution-grid mt-7">
           {[
             ["Realização", "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola"],
-            [
-              "Patrocinadores",
-              "Angola Telecom · Banco Atlântico · BIC Seguros · FADECOM · MY Tickets",
-            ],
+            ["Patrocinadores", "Angola Telecom · Banco Atlântico · BIC Seguros · MY Tickets"],
             ["Parceiros", "ANEP · AASED · FADCOM · EMIS"],
             ["Plataforma oficial de ingressos", "MY Tickets"],
           ].map(([title, text]) => (

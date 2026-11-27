@@ -45,7 +45,6 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             <img src={angolaTelecomLogo} alt="Angola Telecom" className="partner-logo" />
             <img src={bancoAtlanticoLogo} alt="Banco Atlântico" className="partner-logo" />
             <img src={bicSegurosLogo} alt="BIC Seguros" className="partner-logo" />
-            <span>FADECOM</span>
             <a className="ticket-partner" href={event.ticketsUrl}>
               <img src={myTicketsLogo} alt="MY Tickets" className="ticket-logo" />
               <span>Patrocinador e plataforma oficial de ingressos</span>
