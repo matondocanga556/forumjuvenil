@@ -1,19 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import background from "@/assets/enapp-forum.jpg";
 import { event } from "@/lib/event";
 export function EventCover({
   eyebrow,
   title,
   description,
+  backgroundImage,
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  backgroundImage: string;
 }) {
   return (
     <section className="exhibitor-cover">
-      <img src={background} alt="" />
+      <img src={backgroundImage} alt="" />
       <div className="page-width relative">
         <p className="breadcrumb">
           <Link to="/">Início</Link>

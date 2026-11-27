@@ -3,11 +3,15 @@ import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/official-logo.webp";
-import angolaTelecomLogo from "@/assets/angola-telecom-logo.png";
-import anepLogo from "@/assets/anep-logo.png";
-import aasedLogo from "@/assets/aased-logo.png";
+import { PartnersShowcase } from "@/components/partners-showcase";
 import { event } from "@/lib/event";
-export function EventLayout({ children }: { children: ReactNode }) {
+export function EventLayout({
+  children,
+  showPartnerBand = true,
+}: {
+  children: ReactNode;
+  showPartnerBand?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -58,30 +62,7 @@ export function EventLayout({ children }: { children: ReactNode }) {
         )}
       </header>
       <main>{children}</main>
-      <section id="parceiros" className="partner-band">
-        <div className="page-width">
-          <p className="eyebrow text-muted-foreground">PATROCINADORES</p>
-          <div className="partner-name-list" role="group" aria-label="Patrocinadores do Fórum">
-            <img src={angolaTelecomLogo} alt="Angola Telecom" className="partner-logo" />
-            <span>Banco Atlântico</span>
-            <span>BIC Seguros</span>
-            <span>FADECOM</span>
-          </div>
-          <a className="ticket-partner" href={event.ticketsUrl}>
-            <strong>MY Tickets</strong>
-            <span>Patrocinador e plataforma oficial de ingressos</span>
-          </a>
-          <p className="eyebrow text-muted-foreground partner-subheading">PARCEIROS</p>
-          <div
-            className="partner-name-list partner-name-list-secondary"
-            role="group"
-            aria-label="Parceiros do Fórum"
-          >
-            <img src={anepLogo} alt="ANEP" className="partner-logo" />
-            <img src={aasedLogo} alt="AASED" className="partner-logo" />
-          </div>
-        </div>
-      </section>
+      {showPartnerBand && <PartnersShowcase />}
       <footer>
         <div className="page-width footer-main">
           <div>

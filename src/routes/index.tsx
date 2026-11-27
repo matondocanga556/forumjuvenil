@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventLayout } from "@/components/event-layout";
-import hero from "@/assets/enapp-forum.jpg";
+import { PartnersShowcase } from "@/components/partners-showcase";
+import hero from "@/assets/drive-backgrounds/01_oficial.jpg";
 import { dimensions, event, formats } from "@/lib/event";
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,12 +41,12 @@ export const Route = createFileRoute("/")({
 });
 function Index() {
   return (
-    <EventLayout>
+    <EventLayout showPartnerBand={false}>
       <section className="hero">
         <img
           className="hero-photo"
           src={hero}
-          alt="Edifício da ENAPP em Luanda, com grafismos digitais"
+          alt="Jovens participantes do Fórum Juvenil junto à ENAPP"
         />
         <div className="hero-shade" />
         <div className="page-width hero-content">
@@ -224,6 +225,7 @@ function Index() {
           </div>
         </div>
       </section>
+      <PartnersShowcase variant="featured" />
       <section className="exhibitor-band">
         <div className="page-width">
           <div>

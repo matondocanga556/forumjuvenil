@@ -6,6 +6,7 @@ import { EventLayout } from "@/components/event-layout";
 import { EventCover } from "@/components/event-cover";
 import { event, programme } from "@/lib/event";
 import { pageHead } from "@/lib/page-head";
+import programmeCover from "@/assets/drive-backgrounds/02_stands.jpg";
 export const Route = createFileRoute("/programa")({
   head: () =>
     pageHead(
@@ -23,6 +24,7 @@ function Programme() {
         eyebrow="PROGRAMA DAS ACTIVIDADES"
         title="Dois dias para conhecer, criar e participar"
         description="Literacia digital, cidadania, inovação e soluções para a comunidade."
+        backgroundImage={programmeCover}
       />
       <section className="page-width content-section">
         <div className="programme-controls">

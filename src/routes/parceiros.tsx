@@ -4,11 +4,12 @@ import { EventLayout } from "@/components/event-layout";
 import { EventCover } from "@/components/event-cover";
 import { invitedInstitutions, event } from "@/lib/event";
 import { pageHead } from "@/lib/page-head";
+import partnersCover from "@/assets/drive-backgrounds/04_patrocinadores.jpg";
 export const Route = createFileRoute("/parceiros")({
   head: () =>
     pageHead(
       "Parceiros e instituições convidadas",
-      "Juventude, Estado, empresas e academia. Conheça a realização, parceiros, apoio e instituições convidadas do Fórum.",
+      "Empresas públicas e privadas. Conheça patrocinadores, parceiros e instituições convidadas do Fórum Juvenil.",
     ),
   component: Partners,
 });
@@ -17,8 +18,9 @@ function Partners() {
     <EventLayout>
       <EventCover
         eyebrow="PARCEIROS E INSTITUIÇÕES"
-        title="Juventude, Estado, empresas e academia"
+        title="EMPRESAS PÚBLICAS E PRIVADAS"
         description="Instituições convidadas a integrar o Fórum como prelectores e parceiros."
+        backgroundImage={partnersCover}
       />
       <section className="page-width content-section">
         <p className="eyebrow text-secondary">REALIZAÇÃO, PARCEIROS E APOIO</p>
@@ -29,7 +31,7 @@ function Partners() {
               "Patrocinadores",
               "Angola Telecom · Banco Atlântico · BIC Seguros · FADECOM · MY Tickets",
             ],
-            ["Parceiros", "ANEP · AASED"],
+            ["Parceiros", "ANEP · AASED · FADCOM · EMIS"],
             ["Plataforma oficial de ingressos", "MY Tickets"],
           ].map(([title, text]) => (
             <article className="institution-item" key={title}>
