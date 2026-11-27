@@ -347,3 +347,14 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 }
 @media print { .site-header,.partner-band,footer,.programme-controls,.programme-cta { display: none; }.exhibitor-cover { background: var(--background); color: var(--foreground); }.exhibitor-cover>img { display: none; }.exhibitor-cover p:not(.eyebrow):not(.breadcrumb) { color: var(--foreground); }.schedule-row { break-inside: avoid; }.page-width { width: 100%; }.content-section { padding-block: 25px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Official event partners and sponsors */
+.hero-venue { margin-top: 10px; color: var(--hero-muted); font-size: 13px; letter-spacing: .04em; }
+.partner-name-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 34px; margin: 22px auto 0; }
+.partner-name-list span { color: var(--foreground); font-family: var(--font-display); font-size: clamp(15px, 2vw, 20px); font-weight: 600; }
+.partner-subheading { margin-top: 30px; }
+.partner-name-list-secondary { margin-top: 14px; }
+.ticket-partner { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 23px auto 0; padding: 12px 22px; width: fit-content; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in oklch, var(--primary) 5%, var(--card)); text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+.ticket-partner:hover { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 9%, var(--card)); }
+.ticket-partner strong { font-family: var(--font-display); font-size: 17px; letter-spacing: .03em; }
+.ticket-partner span { color: var(--muted-foreground); font-size: 11px; }
