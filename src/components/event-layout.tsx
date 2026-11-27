@@ -3,6 +3,9 @@ import { useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/official-logo.webp";
+import angolaTelecomLogo from "@/assets/angola-telecom-logo.png";
+import anepLogo from "@/assets/anep-logo.png";
+import aasedLogo from "@/assets/aased-logo.png";
 import { event } from "@/lib/event";
 export function EventLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -58,8 +61,8 @@ export function EventLayout({ children }: { children: ReactNode }) {
       <section id="parceiros" className="partner-band">
         <div className="page-width">
           <p className="eyebrow text-muted-foreground">PATROCINADORES</p>
-          <div className="partner-name-list" aria-label="Patrocinadores do Fórum">
-            <span>Angola Telecom</span>
+          <div className="partner-name-list" role="group" aria-label="Patrocinadores do Fórum">
+            <img src={angolaTelecomLogo} alt="Angola Telecom" className="partner-logo" />
             <span>Banco Atlântico</span>
             <span>BIC Seguros</span>
             <span>FADECOM</span>
@@ -71,10 +74,11 @@ export function EventLayout({ children }: { children: ReactNode }) {
           <p className="eyebrow text-muted-foreground partner-subheading">PARCEIROS</p>
           <div
             className="partner-name-list partner-name-list-secondary"
+            role="group"
             aria-label="Parceiros do Fórum"
           >
-            <span>ANEP</span>
-            <span>AASED</span>
+            <img src={anepLogo} alt="ANEP" className="partner-logo" />
+            <img src={aasedLogo} alt="AASED" className="partner-logo" />
           </div>
         </div>
       </section>
