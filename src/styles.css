@@ -354,7 +354,7 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 .registration-aside-photo { align-self: start; padding: 28px; border: 1px solid var(--border); border-radius: 8px; background-size: cover; background-position: center; background-repeat: no-repeat; }
 .partner-name-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 34px; margin: 22px auto 0; }
 .partner-name-list span { color: var(--foreground); font-family: var(--font-display); font-size: clamp(15px, 2vw, 20px); font-weight: 600; }
-.partner-logo { display: block; width: auto; max-width: 176px; height: 62px; object-fit: contain; }
+.partner-logo { display: block; width: auto; max-width: 205px; height: 62px; object-fit: contain; }
 .partner-subheading { margin-top: 30px; }
 .partner-name-list-secondary { margin-top: 14px; }
 .partner-showcase-featured { background: var(--muted); padding-block: 64px 70px; }
@@ -369,16 +369,16 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 .ticket-partner:hover { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 9%, var(--card)); }
 .ticket-logo { display: block; width: 118px; max-height: 42px; object-fit: contain; }
 .ticket-partner span { max-width: 170px; color: var(--muted-foreground); font-size: 10px; line-height: 1.45; text-align: left; }
-@media (max-width: 640px) { .partner-name-list { gap: 14px 20px; }.partner-logo { max-width: 140px; height: 50px; }.partner-showcase-featured { padding-block: 45px; }.partner-showcase-heading { display: block; }.partner-showcase-heading h2 { font-size: 29px; }.partner-showcase-heading>p { margin-top: 15px; }.partner-showcase-featured .partner-name-list { justify-content: center; }.ticket-partner { flex-direction: column; width: 100%; max-width: 240px; }.ticket-partner span { text-align: center; }.registration-aside-photo { padding: 18px; } }
+@media (max-width: 640px) { .partner-name-list { gap: 14px 20px; }.partner-logo { max-width: 150px; height: 50px; }.partner-showcase-featured { padding-block: 45px; }.partner-showcase-heading { display: block; }.partner-showcase-heading h2 { font-size: 29px; }.partner-showcase-heading>p { margin-top: 15px; }.partner-showcase-featured .partner-name-list { justify-content: center; }.ticket-partner { flex-direction: column; width: 100%; max-width: 240px; }.ticket-partner span { text-align: center; }.registration-aside-photo { padding: 18px; } }
 
 /* Updated institutional, partner and support identity groups */
 .hero-motto { max-width: 560px; font-size: 17px; line-height: 1.6; font-weight: 500; }
-.partner-showcase-group .partner-logo { max-width: 190px; }
+.partner-showcase-group .partner-logo { max-width: 205px; }
 .partner-showcase .ticket-partner { padding: 8px 12px; }
 .partner-showcase .ticket-logo { width: 142px; max-height: 48px; }
 @media(max-width:639px) {
  .hero-motto { max-width: 330px; font-size: 13px; line-height: 1.45; }
- .partner-showcase-group .partner-logo { max-width: 145px; height: 48px; }
+ .partner-showcase-group .partner-logo { max-width: 150px; height: 50px; }
  .partner-showcase .ticket-partner { width: auto; max-width: 190px; }
  .partner-showcase .ticket-logo { width: 125px; }
 }
