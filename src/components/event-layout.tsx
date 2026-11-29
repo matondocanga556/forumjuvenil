@@ -4,8 +4,6 @@ import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/official-logo.webp";
 import { PartnersShowcase } from "@/components/partners-showcase";
-import governmentLogo from "@/assets/drive-logos/display/governo-angola-support-display.png";
-import adcsaLogo from "@/assets/drive-logos/display/adcsa-realization-display.png";
 import { event } from "@/lib/event";
 export function EventLayout({
   children,
@@ -81,20 +79,6 @@ export function EventLayout({
               {event.phone}
             </a>
           </div>
-        </div>
-        <div className="page-width footer-affiliations">
-          <section className="footer-affiliation" aria-label="Realização do Fórum">
-            <p className="eyebrow text-secondary">REALIZAÇÃO</p>
-            <img
-              className="footer-affiliation-logo"
-              src={adcsaLogo}
-              alt="ADCSA — Acção para Desenvolvimento Cultural e Social de Angola"
-            />
-          </section>
-          <section className="footer-affiliation" aria-label="Apoio do Fórum">
-            <p className="eyebrow text-secondary">APOIO</p>
-            <img className="footer-affiliation-logo" src={governmentLogo} alt="Governo de Angola" />
-          </section>
         </div>
         <div className="page-width footer-bottom">
           <span>© 2026 Fórum Juvenil · ADCSA</span>

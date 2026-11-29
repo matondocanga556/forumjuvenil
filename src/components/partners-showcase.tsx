@@ -13,6 +13,7 @@ import mesctiLogo from "@/assets/drive-logos/display/mescti-institutional-displa
 import minjusdhLogo from "@/assets/drive-logos/display/minjusdh-display.png";
 import unescoLogo from "@/assets/drive-logos/display/unesco-support-display.png";
 import governoAngolaLogo from "@/assets/drive-logos/display/governo-angola-support-display.png";
+import adcsaLogo from "@/assets/drive-logos/display/adcsa-realization-display.png";
 import { event } from "@/lib/event";
 
 type PartnersShowcaseProps = {
@@ -112,6 +113,21 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
           >
             <img src={unescoLogo} alt="UNESCO" className="partner-logo" />
             <img src={governoAngolaLogo} alt="Governo de Angola" className="partner-logo" />
+          </div>
+        </div>
+
+        <div className="partner-showcase-group">
+          <p className="eyebrow text-muted-foreground partner-subheading">REALIZAÇÃO</p>
+          <div
+            className="partner-name-list partner-name-list-secondary realization-logo-list"
+            role="group"
+            aria-label="Realização do Fórum"
+          >
+            <img
+              src={adcsaLogo}
+              alt="ADCSA — Acção para Desenvolvimento Cultural e Social de Angola"
+              className="partner-logo realization-logo"
+            />
           </div>
         </div>
       </div>
