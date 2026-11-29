@@ -60,9 +60,9 @@ function Index() {
               <br />e Cidadania Global
             </span>
           </h1>
-          <p className="hero-message">
-            Jovens conectados, informados e responsáveis.
-            <br className="hidden sm:block" /> Aprendizagem, inovação e participação juvenil.
+          <p className="hero-message hero-motto">
+            Juventude na Era Digital: Competências, Cidadania e Oportunidades para Transformação de
+            Angola
           </p>
           <div className="hero-date">
             <CalendarDays />

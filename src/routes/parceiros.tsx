@@ -5,21 +5,23 @@ import { EventCover } from "@/components/event-cover";
 import { invitedInstitutions, event } from "@/lib/event";
 import { pageHead } from "@/lib/page-head";
 import partnersCover from "@/assets/drive-backgrounds/04_patrocinadores.jpg";
+
 export const Route = createFileRoute("/parceiros")({
   head: () =>
     pageHead(
       "Parceiros e instituições convidadas",
-      "Empresas públicas e privadas. Conheça patrocinadores, parceiros e instituições convidadas do Fórum Juvenil.",
+      "Conheça patrocinadores, parceiros, instituições de apoio institucional e de apoio do Fórum Juvenil.",
     ),
   component: Partners,
 });
+
 function Partners() {
   return (
     <EventLayout>
       <EventCover
         eyebrow="PARCEIROS E INSTITUIÇÕES"
         title="EMPRESAS PÚBLICAS E PRIVADAS"
-        description="Instituições convidadas a integrar o Fórum como prelectores e parceiros."
+        description="Instituições convidadas a integrar o Fórum como prelectores, parceiros e entidades de apoio."
         backgroundImage={partnersCover}
       />
       <section className="page-width content-section">
@@ -27,9 +29,10 @@ function Partners() {
         <div className="institution-grid mt-7">
           {[
             ["Realização", "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola"],
-            ["Patrocinadores", "Angola Telecom · Banco Atlântico · BIC Seguros · MY Tickets"],
-            ["Parceiros", "ANEP · AASED · FADCOM · EMIS"],
-            ["Plataforma oficial de ingressos", "MY Tickets"],
+            ["Patrocinadores", "Angola Telecom · Banco Atlântico · BIC Seguros"],
+            ["Parceiros", "ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets"],
+            ["Apoio Institucional", "MINTTICS · MINJUD · MED · MESCTI"],
+            ["Apoio", "UNESCO · Governo de Angola"],
           ].map(([title, text]) => (
             <article className="institution-item" key={title}>
               <h3>{title}</h3>

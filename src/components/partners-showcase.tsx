@@ -5,7 +5,13 @@ import fadcomLogo from "@/assets/drive-logos/fadcom-partner.png";
 import emisLogo from "@/assets/drive-logos/emis-partner.png";
 import anepLogo from "@/assets/drive-logos/anep-partner.png";
 import aasedLogo from "@/assets/drive-logos/aased-partner.png";
-import myTicketsLogo from "@/assets/drive-logos/my-tickets-partner.png";
+import abancLogo from "@/assets/drive-logos/abanc-partner.webp";
+import myTicketsLogo from "@/assets/drive-logos/my-tickets-partner-2.png";
+import mintticsLogo from "@/assets/drive-logos/minttics-institutional.png";
+import medLogo from "@/assets/drive-logos/med-institutional.png";
+import mesctiLogo from "@/assets/drive-logos/mescti-institutional.png";
+import unescoLogo from "@/assets/drive-logos/unesco-support.png";
+import governoAngolaLogo from "@/assets/drive-logos/governo-angola-support.png";
 import { event } from "@/lib/event";
 
 type PartnersShowcaseProps = {
@@ -19,7 +25,7 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
     <section
       id="parceiros"
       className={`partner-showcase partner-showcase-${variant}`}
-      aria-label="Patrocinadores e parceiros do Fórum Juvenil"
+      aria-label="Patrocinadores, parceiros e instituições de apoio do Fórum Juvenil"
     >
       <div className="page-width">
         {featured && (
@@ -45,10 +51,6 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             <img src={angolaTelecomLogo} alt="Angola Telecom" className="partner-logo" />
             <img src={bancoAtlanticoLogo} alt="Banco Atlântico" className="partner-logo" />
             <img src={bicSegurosLogo} alt="BIC Seguros" className="partner-logo" />
-            <a className="ticket-partner" href={event.ticketsUrl}>
-              <img src={myTicketsLogo} alt="MY Tickets" className="ticket-logo" />
-              <span>Patrocinador e plataforma oficial de ingressos</span>
-            </a>
           </div>
         </div>
 
@@ -63,6 +65,48 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             <img src={aasedLogo} alt="AASED" className="partner-logo" />
             <img src={fadcomLogo} alt="FADCOM" className="partner-logo" />
             <img src={emisLogo} alt="EMIS" className="partner-logo" />
+            <img src={abancLogo} alt="ABANC" className="partner-logo" />
+            <a
+              className="ticket-partner"
+              href={event.ticketsUrl}
+              aria-label="MY Tickets, parceiro do Fórum; garantir ingresso"
+            >
+              <img src={myTicketsLogo} alt="MY Tickets" className="ticket-logo" />
+            </a>
+          </div>
+        </div>
+
+        <div className="partner-showcase-group">
+          <p className="eyebrow text-muted-foreground partner-subheading">APOIO INSTITUCIONAL</p>
+          <div
+            className="partner-name-list partner-name-list-secondary"
+            role="group"
+            aria-label="Instituições de apoio institucional"
+          >
+            <img
+              src={mintticsLogo}
+              alt="MINTTICS — Ministério das Telecomunicações, Tecnologias de Informação e Comunicação Social"
+              className="partner-logo"
+            />
+            <span className="partner-text-logo">MINJUD</span>
+            <img src={medLogo} alt="MED — Ministério da Educação" className="partner-logo" />
+            <img
+              src={mesctiLogo}
+              alt="MESCTI — Ministério do Ensino Superior, Ciência, Tecnologia e Inovação"
+              className="partner-logo"
+            />
+          </div>
+        </div>
+
+        <div className="partner-showcase-group">
+          <p className="eyebrow text-muted-foreground partner-subheading">APOIO</p>
+          <div
+            className="partner-name-list partner-name-list-secondary"
+            role="group"
+            aria-label="Instituições de apoio"
+          >
+            <img src={unescoLogo} alt="UNESCO" className="partner-logo" />
+            <img src={governoAngolaLogo} alt="Governo de Angola" className="partner-logo" />
           </div>
         </div>
       </div>
