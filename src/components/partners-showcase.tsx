@@ -75,6 +75,7 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             >
               <img src={myTicketsLogo} alt="MY Tickets" className="ticket-logo" />
             </a>
+            <img src={unescoLogo} alt="UNESCO" className="partner-logo" />
           </div>
         </div>
 
@@ -111,7 +112,6 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             role="group"
             aria-label="Instituições de apoio"
           >
-            <img src={unescoLogo} alt="UNESCO" className="partner-logo" />
             <img src={governoAngolaLogo} alt="Governo de Angola" className="partner-logo" />
           </div>
         </div>
