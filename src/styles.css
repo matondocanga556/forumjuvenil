@@ -373,7 +373,6 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 
 /* Updated institutional, partner and support identity groups */
 .hero-motto { max-width: 560px; font-size: 17px; line-height: 1.6; font-weight: 500; }
-.partner-text-logo { display: inline-flex; align-items: center; justify-content: center; min-width: 120px; height: 62px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: .04em; }
 .partner-showcase-group .partner-logo { max-width: 190px; }
 .partner-showcase .ticket-partner { padding: 8px 12px; }
 .partner-showcase .ticket-logo { width: 142px; max-height: 48px; }
@@ -382,5 +381,4 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  .partner-showcase-group .partner-logo { max-width: 145px; height: 48px; }
  .partner-showcase .ticket-partner { width: auto; max-width: 190px; }
  .partner-showcase .ticket-logo { width: 125px; }
- .partner-text-logo { min-width: 100px; height: 50px; font-size: 15px; }
 }

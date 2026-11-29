@@ -10,6 +10,7 @@ import myTicketsLogo from "@/assets/drive-logos/my-tickets-partner-2.png";
 import mintticsLogo from "@/assets/drive-logos/minttics-institutional.png";
 import medLogo from "@/assets/drive-logos/med-institutional.png";
 import mesctiLogo from "@/assets/drive-logos/mescti-institutional.png";
+import minjusdhLogo from "@/assets/drive-logos/minjusdh-institutional.jpg";
 import unescoLogo from "@/assets/drive-logos/unesco-support.png";
 import governoAngolaLogo from "@/assets/drive-logos/governo-angola-support.png";
 import { event } from "@/lib/event";
@@ -88,7 +89,11 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
               alt="MINTTICS — Ministério das Telecomunicações, Tecnologias de Informação e Comunicação Social"
               className="partner-logo"
             />
-            <span className="partner-text-logo">MINJUD</span>
+            <img
+              src={minjusdhLogo}
+              alt="MINJUSDH — Ministério da Justiça e dos Direitos Humanos"
+              className="partner-logo"
+            />
             <img src={medLogo} alt="MED — Ministério da Educação" className="partner-logo" />
             <img
               src={mesctiLogo}

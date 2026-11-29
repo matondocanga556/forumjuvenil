@@ -31,7 +31,7 @@ function Partners() {
             ["Realização", "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola"],
             ["Patrocinadores", "Angola Telecom · Banco Atlântico · BIC Seguros"],
             ["Parceiros", "ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets"],
-            ["Apoio Institucional", "MINTTICS · MINJUD · MED · MESCTI"],
+            ["Apoio Institucional", "MINTTICS · MINJUSDH · MED · MESCTI"],
             ["Apoio", "UNESCO · Governo de Angola"],
           ].map(([title, text]) => (
             <article className="institution-item" key={title}>
