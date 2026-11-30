@@ -278,7 +278,7 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  .footer-contacts { flex-direction: column; align-items: start; gap: 10px; }
 }
 @media(max-width:639px) {
- .page-width { width: calc(100% - 40px); }.site-header>.page-width { height: 78px; }.brand-logo { width: 235px; height: 58px; }
+ .page-width { width: calc(100% - 40px); }.site-header>.page-width { height: 78px; gap: 12px; }.brand-logo { width: min(235px, calc(100vw - 96px)); height: 58px; }
  .hero { min-height: 760px; }.hero-photo { width: 100%; height: 60%; top: auto; bottom: 0; object-position: center 35%; }
  .hero-shade { background: linear-gradient(180deg,var(--hero) 0%,var(--hero) 36%,color-mix(in oklch,var(--hero) 65%,transparent) 61%,color-mix(in oklch,var(--hero) 5%,transparent) 80%,color-mix(in oklch,var(--hero) 60%,transparent)); }
  .hero-content { padding-top: 38px; }.hero-eyebrow { font-size: 8px; letter-spacing: 1.3px; margin-bottom: 22px; }.hero h1 { font-size: 42px; }.hero h1 span { font-size: 29px; }.hero-message { font-size: 14px; margin-top: 18px; max-width: 300px; }
@@ -398,7 +398,6 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  -webkit-backdrop-filter: blur(6px);
  backdrop-filter: blur(6px);
 }
-.brand-logo-icon { display: none; }
 .mobile-menu-toggle { min-width: 44px; min-height: 44px; }
 .mobile-nav-backdrop {
  position: fixed;
@@ -470,10 +469,6 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 .mobile-menu-icon-close { opacity: 0; transform: rotate(90deg) scale(.7); }
 .mobile-menu-glyph.is-open .mobile-menu-icon-open { opacity: 0; transform: rotate(-90deg) scale(.7); }
 .mobile-menu-glyph.is-open .mobile-menu-icon-close { opacity: 1; transform: rotate(0) scale(1); }
-@media(max-width:1023px) {
- .brand-logo-full { display: none; }
- .brand-logo-icon { display: block; width: 70px; height: 56px; object-fit: contain; }
-}
 @media(max-width:639px) { .mobile-nav { right: 20px; } }
 @media(min-width:1024px) {
  .site-header.site-header-hidden { transform: none; }

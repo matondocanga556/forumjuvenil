@@ -3,7 +3,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import fullLogo from "@/assets/drive-logos/forum-juvenil-logo-completo.png";
-import iconLogo from "@/assets/drive-logos/forum-juvenil-icone.png";
 import { PartnersShowcase } from "@/components/partners-showcase";
 import { event } from "@/lib/event";
 
@@ -108,7 +107,6 @@ export function EventLayout({
         <div className="page-width flex items-center justify-between gap-6">
           <Link to="/" aria-label="Página inicial">
             <img className="brand-logo brand-logo-full" src={fullLogo} alt="" />
-            <img className="brand-logo brand-logo-icon" src={iconLogo} alt="" />
           </Link>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
             <Link to="/sobre">O Fórum</Link>
