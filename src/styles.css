@@ -380,13 +380,13 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  .hero-motto { max-width: 330px; font-size: 13px; line-height: 1.45; }
  .partner-showcase-group .partner-logo { max-width: 150px; height: 50px; }
  .partner-showcase .ticket-partner { width: auto; max-width: 190px; }
- .partner-showcase .ticket-logo { width: 125px; }
+.partner-showcase .ticket-logo { width: 125px; }
 }
 
-.partner-showcase-group .realization-logo { max-width: 260px; height: 76px; }
-.partner-showcase .realization-logo-list { justify-content: center; }
+.partner-showcase-group .realization-logo { max-width: 320px; height: 116px; }
+.partner-showcase .realization-logo-list { justify-content: flex-start; margin-inline: 0; }
 @media(max-width:639px) {
- .partner-showcase-group .realization-logo { height: 65px; }
+ .partner-showcase-group .realization-logo { max-width: 280px; height: 96px; }
 }
 
 /* Mobile header behavior and brand lockup */
