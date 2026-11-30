@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/official-logo.webp";
+import fullLogo from "@/assets/drive-logos/forum-juvenil-logo-completo.png";
+import iconLogo from "@/assets/drive-logos/forum-juvenil-icone.png";
 import { PartnersShowcase } from "@/components/partners-showcase";
 import { event } from "@/lib/event";
+
 export function EventLayout({
   children,
   showPartnerBand = true,
@@ -13,12 +15,57 @@ export function EventLayout({
   showPartnerBand?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+
+      if (window.innerWidth >= 1024) {
+        setHeaderHidden(false);
+        previousY = currentY;
+        return;
+      }
+
+      if (currentY <= 48) {
+        setHeaderHidden(false);
+      } else if (currentY - previousY > 8) {
+        setHeaderHidden(true);
+        setOpen(false);
+      } else if (previousY - currentY > 8) {
+        setHeaderHidden(false);
+      }
+
+      previousY = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnEscape = (keyboardEvent: KeyboardEvent) => {
+      if (keyboardEvent.key === "Escape") {
+        setOpen(false);
+        document.getElementById("mobile-menu-toggle")?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${headerHidden ? " site-header-hidden" : ""}`}>
         <div className="page-width flex items-center justify-between gap-6">
           <Link to="/" aria-label="Página inicial">
-            <img className="brand-logo" src={logo} alt={event.name} />
+            <img className="brand-logo brand-logo-full" src={fullLogo} alt="" />
+            <img className="brand-logo brand-logo-icon" src={iconLogo} alt="" />
           </Link>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
             <Link to="/sobre">O Fórum</Link>
@@ -32,34 +79,40 @@ export function EventLayout({
             </Button>
           </nav>
           <Button
+            id="mobile-menu-toggle"
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="mobile-menu-toggle lg:hidden"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((isOpen) => !isOpen)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>
         </div>
-        {open && (
-          <nav className="mobile-nav" aria-label="Navegação móvel">
-            <Link to="/sobre" onClick={() => setOpen(false)}>
-              O Fórum
-            </Link>
-            <Link to="/programa" onClick={() => setOpen(false)}>
-              Programa
-            </Link>
-            <a href={event.ticketsUrl} onClick={() => setOpen(false)}>
-              GARANTIR MEU INGRESSO
-            </a>
-            <Link to="/patrocinio" onClick={() => setOpen(false)}>
-              Patrocínio e parceria
-            </Link>
-            <Link to="/parceiros" onClick={() => setOpen(false)}>
-              Parceiros
-            </Link>
-          </nav>
-        )}
+        <nav
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Navegação móvel"
+          hidden={!open}
+        >
+          <Link to="/sobre" onClick={() => setOpen(false)}>
+            O Fórum
+          </Link>
+          <Link to="/programa" onClick={() => setOpen(false)}>
+            Programa
+          </Link>
+          <a href={event.ticketsUrl} onClick={() => setOpen(false)}>
+            GARANTIR MEU INGRESSO
+          </a>
+          <Link to="/patrocinio" onClick={() => setOpen(false)}>
+            Patrocínio e parceria
+          </Link>
+          <Link to="/parceiros" onClick={() => setOpen(false)}>
+            Parceiros
+          </Link>
+        </nav>
       </header>
       <main>{children}</main>
       {showPartnerBand && <PartnersShowcase />}

@@ -6,9 +6,13 @@ import emisLogo from "@/assets/drive-logos/display/emis-partner-display.png";
 import anepLogo from "@/assets/drive-logos/display/anep-partner-display.png";
 import aasedLogo from "@/assets/drive-logos/display/aased-partner-display.png";
 import abancLogo from "@/assets/drive-logos/display/abanc-partner-display.png";
+import jectosLogo from "@/assets/drive-logos/display/jectos-partner-display.png";
+import pfraLogo from "@/assets/drive-logos/display/pfra-partner-display.png";
 import myTicketsLogo from "@/assets/drive-logos/display/my-tickets-partner-2-display.png";
 import mintticsLogo from "@/assets/drive-logos/display/minttics-institutional-display.png";
 import medLogo from "@/assets/drive-logos/display/med-institutional-display.png";
+import sonangolLogo from "@/assets/drive-logos/display/sonangol-sponsor-display.png";
+import unitelLogo from "@/assets/drive-logos/display/unitel-sponsor-display.png";
 import mesctiLogo from "@/assets/drive-logos/display/mescti-institutional-display.png";
 import minjusdhLogo from "@/assets/drive-logos/display/minjusdh-display.png";
 import unescoLogo from "@/assets/drive-logos/display/unesco-support-display.png";
@@ -53,6 +57,8 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             <img src={angolaTelecomLogo} alt="Angola Telecom" className="partner-logo" />
             <img src={bancoAtlanticoLogo} alt="Banco Atlântico" className="partner-logo" />
             <img src={bicSegurosLogo} alt="BIC Seguros" className="partner-logo" />
+            <img src={sonangolLogo} alt="Sonangol" className="partner-logo" />
+            <img src={unitelLogo} alt="Unitel" className="partner-logo" />
           </div>
         </div>
 
@@ -63,6 +69,8 @@ export function PartnersShowcase({ variant = "footer" }: PartnersShowcaseProps) 
             role="group"
             aria-label="Parceiros do Fórum"
           >
+            <img src={pfraLogo} alt="PFRA" className="partner-logo" />
+            <img src={jectosLogo} alt="Jectos" className="partner-logo" />
             <img src={anepLogo} alt="ANEP" className="partner-logo" />
             <img src={aasedLogo} alt="AASED" className="partner-logo" />
             <img src={fadcomLogo} alt="FADCOM" className="partner-logo" />

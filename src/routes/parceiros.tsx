@@ -29,10 +29,16 @@ function Partners() {
         <div className="institution-grid mt-7">
           {[
             ["Realização", "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola"],
-            ["Patrocinadores", "Angola Telecom · Banco Atlântico · BIC Seguros"],
-            ["Parceiros", "ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets"],
+            [
+              "Patrocinadores",
+              "Angola Telecom · Banco Atlântico · BIC Seguros · Sonangol · Unitel",
+            ],
+            [
+              "Parceiros",
+              "PFRA · Jectos · ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets · UNESCO",
+            ],
             ["Apoio Institucional", "MINTTICS · MINJUSDH · MED · MESCTI"],
-            ["Apoio", "UNESCO · Governo de Angola"],
+            ["Apoio", "Governo de Angola"],
           ].map(([title, text]) => (
             <article className="institution-item" key={title}>
               <h3>{title}</h3>

@@ -388,3 +388,23 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 @media(max-width:639px) {
  .partner-showcase-group .realization-logo { height: 65px; }
 }
+
+/* Mobile header behavior and brand lockup */
+.site-header { transition: transform .2s ease; will-change: transform; }
+.site-header.site-header-hidden { transform: translateY(calc(-100% - 1px)); }
+.brand-logo-icon { display: none; }
+.mobile-menu-toggle { min-width: 44px; min-height: 44px; }
+.mobile-nav { background: var(--background); }
+.mobile-nav[hidden] { display: none; }
+.mobile-nav a { display: flex; align-items: center; min-height: 44px; }
+@media(max-width:1023px) {
+ .brand-logo-full { display: none; }
+ .brand-logo-icon { display: block; width: 70px; height: 56px; object-fit: contain; }
+}
+@media(min-width:1024px) {
+ .site-header.site-header-hidden { transform: none; }
+ .mobile-nav { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .site-header { transition: none; will-change: auto; }
+}

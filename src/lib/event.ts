@@ -4,7 +4,7 @@ export const event = {
   venue: "ENAPP – Luanda, Angola",
   ticketsUrl:
     "https://mytickets.macroyetu.com/e/forum-juvenil-literacia-digital-cidadania-global-2026",
-  email: "adcsa.org@gmail.com",
+  email: "geral@forumjuvenildigital.ao",
   phone: "+244 923 414 737",
 };
 export const eventTargets = {
