@@ -41,8 +41,30 @@ export function EventLayout({
       previousY = currentY;
     };
 
+    const handleResize = () => {
+      setHeaderHidden(false);
+
+      if (window.innerWidth >= 1024) {
+        const mobileNavigation = document.getElementById("mobile-navigation");
+        const mobileToggle = document.getElementById("mobile-menu-toggle");
+        const focusWasInMobileHeader =
+          mobileNavigation?.contains(document.activeElement) ||
+          mobileToggle === document.activeElement;
+
+        setOpen(false);
+
+        if (focusWasInMobileHeader) {
+          document.querySelector<HTMLElement>('[aria-label="Navegação principal"] a')?.focus();
+        }
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -88,14 +110,19 @@ export function EventLayout({
             aria-controls="mobile-navigation"
             onClick={() => setOpen((isOpen) => !isOpen)}
           >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            <span className={`mobile-menu-glyph${open ? " is-open" : ""}`} aria-hidden="true">
+              <Menu className="mobile-menu-icon mobile-menu-icon-open" />
+              <X className="mobile-menu-icon mobile-menu-icon-close" />
+            </span>
           </Button>
         </div>
         <nav
           id="mobile-navigation"
           className="mobile-nav"
           aria-label="Navegação móvel"
-          hidden={!open}
+          aria-hidden={!open}
+          inert={!open}
+          data-state={open ? "open" : "closed"}
         >
           <Link to="/sobre" onClick={() => setOpen(false)}>
             O Fórum
