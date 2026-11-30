@@ -77,13 +77,34 @@ export function EventLayout({
       }
     };
 
+    const closeOnOutsideClick = (mouseEvent: MouseEvent) => {
+      const target = mouseEvent.target;
+      if (!(target instanceof Node)) return;
+
+      const mobileNavigation = document.getElementById("mobile-navigation");
+      const mobileToggle = document.getElementById("mobile-menu-toggle");
+
+      if (mobileNavigation?.contains(target) || mobileToggle?.contains(target)) return;
+
+      const focusWasInNavigation = mobileNavigation?.contains(document.activeElement);
+      setOpen(false);
+
+      if (focusWasInNavigation) mobileToggle?.focus();
+    };
+
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    document.addEventListener("click", closeOnOutsideClick, true);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("click", closeOnOutsideClick, true);
+    };
   }, [open]);
 
   return (
     <>
-      <header className={`site-header${headerHidden ? " site-header-hidden" : ""}`}>
+      <header
+        className={`site-header${headerHidden ? " site-header-hidden" : ""}${open ? " site-header-menu-open" : ""}`}
+      >
         <div className="page-width flex items-center justify-between gap-6">
           <Link to="/" aria-label="Página inicial">
             <img className="brand-logo brand-logo-full" src={fullLogo} alt="" />
@@ -141,6 +162,12 @@ export function EventLayout({
           </Link>
         </nav>
       </header>
+      <div
+        className="mobile-nav-backdrop"
+        aria-hidden="true"
+        inert={!open}
+        data-state={open ? "open" : "closed"}
+      />
       <main>{children}</main>
       {showPartnerBand && <PartnersShowcase />}
       <footer>
