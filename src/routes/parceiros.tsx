@@ -25,22 +25,32 @@ function Partners() {
         backgroundImage={partnersCover}
       />
       <section className="page-width content-section">
-        <p className="eyebrow text-secondary">REALIZAÇÃO, PARCEIROS E APOIO</p>
-        <div className="institution-grid mt-7">
+        <p className="eyebrow text-secondary">CATEGORIAS DE PARTICIPAÇÃO</p>
+        <div className="institution-grid organization-category-grid mt-7">
           {[
-            ["Realização", "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola"],
             [
+              "realization",
+              "Realização",
+              "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola",
+            ],
+            [
+              "sponsors",
               "Patrocinadores",
               "Angola Telecom · Banco Atlântico · BIC Seguros · Sonangol · Unitel",
             ],
             [
+              "partners",
               "Parceiros",
               "PFRA · Jectos · ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets · UNESCO",
             ],
-            ["Apoio Institucional", "MINTTICS · MINJUSDH · MED · MESCTI"],
-            ["Apoio", "Governo de Angola"],
-          ].map(([title, text]) => (
-            <article className="institution-item" key={title}>
+            ["institutional-support", "Apoio Institucional", "MINTTICS · MINJUSDH · MED · MESCTI"],
+            ["support", "Apoio", "Governo de Angola"],
+          ].map(([category, title, text]) => (
+            <article
+              className="institution-item organization-category-card"
+              data-category={category}
+              key={title}
+            >
               <h3>{title}</h3>
               <p>{text}</p>
             </article>

@@ -217,7 +217,7 @@ a,button,input,select,textarea { -webkit-tap-highlight-color: transparent; }
 .exhibitor-band p:not(.eyebrow) { color: var(--hero-muted); font-size: 14px; line-height: 1.8; margin-top: 19px; }
 .exhibitor-actions { display: grid; gap: 20px; flex-shrink: 0; }
 .exhibitor-actions>a:last-child { display: flex; gap: 13px; align-items: center; justify-content: center; color: var(--hero-muted); font-size: 13px; }
-.partner-showcase-footer { background: var(--card); text-align: center; padding-block: 36px 30px; border-top: 1px solid var(--border); }
+.partner-showcase-footer { background: var(--muted); text-align: left; padding-block: 56px 50px; border-top: 1px solid var(--border); }
 .partner-logos { display: block; width: min(820px,100%); height: auto; margin: 20px auto 0; }
 footer { border-top: 1px solid var(--border); background: var(--background); }
 .footer-main { display: flex; justify-content: space-between; gap: 30px; padding-block: 34px; }
@@ -355,16 +355,12 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
 .partner-name-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 34px; margin: 22px auto 0; }
 .partner-name-list span { color: var(--foreground); font-family: var(--font-display); font-size: clamp(15px, 2vw, 20px); font-weight: 600; }
 .partner-logo { display: block; width: auto; max-width: 205px; height: 62px; object-fit: contain; }
-.partner-subheading { margin-top: 30px; }
-.partner-name-list-secondary { margin-top: 14px; }
 .partner-showcase-featured { background: var(--muted); padding-block: 64px 70px; }
 .partner-showcase-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
 .partner-showcase-heading h2 { margin-top: 14px; font-size: 34px; }
 .partner-showcase-heading>p { max-width: 410px; color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
-.partner-showcase-group { margin-top: 24px; }
 .partner-showcase .partner-name-list { gap: 16px 30px; }
 .partner-showcase-featured .partner-name-list { justify-content: flex-start; margin-inline: 0; }
-.partner-showcase-footer .partner-name-list { justify-content: center; }
 .ticket-partner { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 0; padding: 9px 13px; width: fit-content; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in oklch, var(--primary) 5%, var(--card)); text-decoration: none; transition: border-color .2s ease, background .2s ease; }
 .ticket-partner:hover { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 9%, var(--card)); }
 .ticket-logo { display: block; width: 118px; max-height: 42px; object-fit: contain; }
@@ -479,4 +475,94 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  .site-header { transition: none; will-change: auto; }
  .mobile-nav,
  .mobile-nav-backdrop { transition-delay: 0s; }
+}
+
+/* Clear visual separation for each organization category */
+.partner-showcase-title { margin: 0 0 24px; font-size: 31px; line-height: 1.2; }
+.partner-showcase-groups { display: grid; gap: 22px; }
+.partner-showcase-group {
+ --category-accent: var(--secondary);
+ margin: 0;
+ padding: 22px 24px 24px;
+ border: 1px solid var(--border);
+ border-top: 4px solid var(--category-accent);
+ border-radius: 14px;
+ background: var(--card);
+ box-shadow: 0 10px 28px oklch(0 0 0 / .045);
+ text-align: left;
+}
+.partner-showcase-group-sponsors { --category-accent: var(--primary); }
+.partner-showcase-group-partners { --category-accent: var(--secondary); }
+.partner-showcase-group-institutional { --category-accent: color-mix(in oklch, var(--secondary) 48%, var(--primary)); }
+.partner-showcase-group-support { --category-accent: var(--hero); }
+.partner-showcase-group-realization { --category-accent: var(--foreground); }
+.partner-showcase-group-title {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin: 0;
+ padding-bottom: 13px;
+ border-bottom: 1px solid var(--border);
+ color: var(--foreground);
+ font-size: 17px;
+ font-weight: 700;
+ letter-spacing: .08em;
+ line-height: 1.25;
+}
+.partner-showcase-group-title::before {
+ content: "";
+ width: 9px;
+ height: 9px;
+ flex: 0 0 auto;
+ border-radius: 50%;
+ background: var(--category-accent);
+}
+.partner-showcase .partner-showcase-group .partner-name-list {
+ justify-content: flex-start;
+ gap: 16px 30px;
+ margin: 18px 0 0;
+}
+.organization-category-grid { gap: 24px; }
+.organization-category-card {
+ --category-accent: var(--secondary);
+ min-height: 170px;
+ padding: 26px 24px;
+ border-top: 4px solid var(--category-accent);
+ border-radius: 12px;
+ box-shadow: 0 10px 24px oklch(0 0 0 / .055);
+}
+.organization-category-card[data-category="realization"] { --category-accent: var(--foreground); }
+.organization-category-card[data-category="sponsors"] { --category-accent: var(--primary); }
+.organization-category-card[data-category="partners"] { --category-accent: var(--secondary); }
+.organization-category-card[data-category="institutional-support"] { --category-accent: color-mix(in oklch, var(--secondary) 48%, var(--primary)); }
+.organization-category-card[data-category="support"] { --category-accent: var(--hero); }
+.organization-category-card h3 {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin: 0;
+ color: var(--foreground);
+ font-size: 20px;
+}
+.organization-category-card h3::before {
+ content: "";
+ width: 9px;
+ height: 9px;
+ flex: 0 0 auto;
+ border-radius: 50%;
+ background: var(--category-accent);
+}
+.organization-category-card p { margin-top: 16px; font-size: 14px; line-height: 1.75; }
+@media(max-width:639px) {
+ .partner-showcase-footer { padding-block: 42px 38px; }
+ .partner-showcase-title { margin-bottom: 18px; font-size: 26px; }
+ .partner-showcase-groups { gap: 16px; }
+ .partner-showcase-group { padding: 18px 16px 20px; border-radius: 12px; }
+ .partner-showcase-group-title { font-size: 14px; }
+ .partner-showcase .partner-showcase-group .partner-name-list { gap: 14px 18px; margin-top: 16px; }
+ .organization-category-grid { grid-template-columns: 1fr; gap: 16px; }
+ .organization-category-card { min-height: 0; padding: 22px 20px; }
+}
+@media(min-width:640px) and (max-width:1023px) {
+ .organization-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
