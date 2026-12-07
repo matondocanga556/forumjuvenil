@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { event } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 export function EventCover({
   eyebrow,
   title,
@@ -12,6 +12,7 @@ export function EventCover({
   description: string;
   backgroundImage: string;
 }) {
+  const { event } = useSiteContent();
   return (
     <section className="exhibitor-cover">
       <img src={backgroundImage} alt="" />

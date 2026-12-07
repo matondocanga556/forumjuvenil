@@ -4,7 +4,7 @@ import { EventCover } from "@/components/event-cover";
 import { ParticipationForm } from "@/components/participation-form";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
-import { sponsorshipLevels } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 import sponsorshipCover from "@/assets/drive-backgrounds/08_porque_apoiar.jpg";
 
 export const Route = createFileRoute("/patrocinio")({
@@ -17,12 +17,14 @@ export const Route = createFileRoute("/patrocinio")({
 });
 
 function Sponsorship() {
+  const content = useSiteContent();
+  const { sponsorshipLevels } = content;
   return (
     <EventLayout>
       <EventCover
-        eyebrow="PATROCÍNIO E PARCERIA"
-        title="Apoie a formação de 1.000 jovens"
-        description="Mais do que publicidade: mentoria, demonstração tecnológica, recrutamento de talentos, apoio ao hackathon, bolsas, equipamentos ou financiamento."
+        eyebrow={content.pages.sponsorship.eyebrow}
+        title={content.pages.sponsorship.title}
+        description={content.pages.sponsorship.description}
         backgroundImage={sponsorshipCover}
       />
       <section className="page-width content-section">

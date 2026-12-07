@@ -17,7 +17,7 @@ import { PartnersShowcase } from "@/components/partners-showcase";
 import { MediaPreview } from "@/components/media-preview";
 import { TicketAccessNotice } from "@/components/ticket-access-notice";
 import hero from "@/assets/drive-backgrounds/01_oficial.jpg";
-import { dimensions, event, formats } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -42,35 +42,22 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
+  const content = useSiteContent();
+  const { event, dimensions, formats } = content;
   return (
     <EventLayout showPartnerBand={false}>
       <section className="hero">
-        <img
-          className="hero-photo"
-          src={hero}
-          alt="Jovens participantes do Fórum Juvenil junto à ENAPP"
-        />
+        <img className="hero-photo" src={hero} alt={content.home.heroImageAlt} />
         <div className="hero-shade" />
         <div className="page-width hero-content">
           <p className="eyebrow hero-eyebrow">
-            <span /> JUVENTUDE · TECNOLOGIA · CIDADANIA
+            <span /> {content.home.heroEyebrow}
           </p>
-          <h1>
-            Fórum Juvenil
-            <span>
-              de Literacia Digital
-              <br />e Cidadania Global
-            </span>
-          </h1>
-          <p className="hero-message hero-motto">
-            Juventude na Era Digital: Competências, Cidadania e Oportunidades para Transformação de
-            Angola
-          </p>
+          <h1>{content.home.heroTitle}</h1>
+          <p className="hero-message hero-motto">{content.home.heroMotto}</p>
           <div className="hero-date">
             <CalendarDays />
-            <span>
-              15 e 16 de Dezembro <strong>2026</strong>
-            </span>
+            <span>{event.date}</span>
           </div>
           <p className="hero-venue">{event.venue}</p>
           <TicketAccessNotice />
@@ -128,22 +115,11 @@ function Index() {
       <section id="forum" className="page-width about-section">
         <div>
           <p className="eyebrow text-secondary">O FÓRUM</p>
-          <h2>
-            Uma geração conectada.
-            <br />
-            <span className="text-muted-foreground">Uma sociedade mais preparada.</span>
-          </h2>
+          <h2>{content.home.aboutTitle}</h2>
         </div>
         <div>
-          <p>
-            Um encontro para aproximar a juventude, a tecnologia e a cidadania. O Fórum reúne
-            jovens, instituições, empresas e sociedade civil em torno de um futuro digital
-            inclusivo.
-          </p>
-          <p className="mt-4 text-muted-foreground">
-            Do conhecimento à prática, um espaço para compreender o mundo digital, criar soluções e
-            participar de forma informada e responsável.
-          </p>
+          <p>{content.home.aboutParagraphs[0]}</p>
+          <p className="mt-4 text-muted-foreground">{content.home.aboutParagraphs[1]}</p>
           <Link to="/programa" className="text-link">
             Explore o programa <ArrowUpRight size={18} />
           </Link>
@@ -176,13 +152,9 @@ function Index() {
           <div className="section-heading">
             <div>
               <p className="eyebrow text-secondary">CONHECER. CRIAR. PARTICIPAR.</p>
-              <h2>Do diálogo à inovação.</h2>
+              <h2>{content.home.programHeading}</h2>
             </div>
-            <p className="text-muted-foreground">
-              Dois dias. Diferentes perspectivas.
-              <br />
-              Um futuro em comum.
-            </p>
+            <p className="text-muted-foreground">{content.home.programIntro}</p>
           </div>
           <div className="program-grid">
             {[
@@ -234,15 +206,8 @@ function Index() {
         <div className="page-width">
           <div>
             <p className="eyebrow text-primary">PATROCÍNIO & PARCERIA</p>
-            <h2>
-              EMPRESAS PÚBLICAS
-              <br />E PRIVADAS
-            </h2>
-            <p>
-              Mentoria, tecnologia, bolsas e equipamentos.
-              <br />
-              Contribua para um futuro digital mais inclusivo.
-            </p>
+            <h2>{content.home.sponsorHeading}</h2>
+            <p>{content.home.sponsorDescription}</p>
           </div>
           <div className="exhibitor-actions">
             <Button asChild size="lg">

@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import { ArrowLeft, ImagePlus, LogOut, Pencil, Trash2, UploadCloud } from "lucide-react";
 import { MediaCard } from "@/components/media-card";
+import { AdminSiteContent } from "@/components/admin-site-content";
 import fullLogo from "@/assets/drive-logos/forum-juvenil-logo-completo.png";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -83,11 +84,6 @@ function AdminConsole() {
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
-  const [newPassword, setNewPassword] = useState("");
-  const [passwordConfirmation, setPasswordConfirmation] = useState("");
-  const [passwordError, setPasswordError] = useState("");
-  const [passwordNotice, setPasswordNotice] = useState("");
-  const [passwordPending, setPasswordPending] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -196,32 +192,6 @@ function AdminConsole() {
     setSession(null);
     setAccess("signed-out");
     resetForm();
-  }
-
-  async function handleSetPassword(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPasswordError("");
-    setPasswordNotice("");
-    if (newPassword.length < 8) {
-      setPasswordError("A palavra-passe deve ter pelo menos 8 caracteres.");
-      return;
-    }
-    if (newPassword !== passwordConfirmation) {
-      setPasswordError("As palavras-passe não coincidem.");
-      return;
-    }
-
-    setPasswordPending(true);
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    setPasswordPending(false);
-    if (error) {
-      setPasswordError("Não foi possível actualizar a palavra-passe. Tente novamente.");
-      return;
-    }
-
-    setNewPassword("");
-    setPasswordConfirmation("");
-    setPasswordNotice("Palavra-passe definida. Use-a nos próximos inícios de sessão.");
   }
 
   function startEdit(item: ForumMedia) {
@@ -375,9 +345,9 @@ function AdminConsole() {
       ) : access === "signed-out" ? (
         <section className="admin-centered-card admin-login-card">
           <p className="eyebrow text-secondary">ÁREA PRIVADA</p>
-          <h1>Administração de media</h1>
+          <h1>Administração do Fórum</h1>
           <p className="admin-intro">
-            Entre com a conta autorizada para gerir fotografias e vídeos do Fórum.
+            Entre com a conta autorizada para gerir o conteúdo e as publicações do Fórum.
           </p>
           <form className="admin-login-form" onSubmit={handleLogin}>
             <label className="field">
@@ -429,56 +399,13 @@ function AdminConsole() {
           <div className="admin-dashboard-heading">
             <div>
               <p className="eyebrow text-secondary">PAINEL PRIVADO</p>
-              <h1>Gestão de media</h1>
-              <p>Crie rascunhos, publique conteúdos autorizados e organize a galeria do Fórum.</p>
+              <h1>Gestão do site</h1>
+              <p>Edite o conteúdo público e organize fotografias e vídeos do Fórum.</p>
             </div>
             <span className="admin-user-email">{session?.user.email}</span>
           </div>
 
-          <section className="admin-password-panel" aria-labelledby="admin-password-title">
-            <div>
-              <h2 id="admin-password-title">Definir ou alterar palavra-passe</h2>
-              <p>Depois de aceitar o convite, defina uma palavra-passe para os próximos acessos.</p>
-            </div>
-            <form onSubmit={handleSetPassword}>
-              <label className="field">
-                <span>Nova palavra-passe</span>
-                <input
-                  autoComplete="new-password"
-                  type="password"
-                  minLength={8}
-                  value={newPassword}
-                  onChange={(event) => setNewPassword(event.target.value)}
-                  required
-                />
-              </label>
-              <label className="field">
-                <span>Confirmar palavra-passe</span>
-                <input
-                  autoComplete="new-password"
-                  type="password"
-                  minLength={8}
-                  value={passwordConfirmation}
-                  onChange={(event) => setPasswordConfirmation(event.target.value)}
-                  required
-                />
-              </label>
-              {passwordError && (
-                <p className="admin-error" role="alert">
-                  {passwordError}
-                </p>
-              )}
-              {passwordNotice && (
-                <p className="admin-success" role="status">
-                  {passwordNotice}
-                </p>
-              )}
-              <button className="admin-primary-button" type="submit" disabled={passwordPending}>
-                {passwordPending ? "A actualizar…" : "Guardar palavra-passe"}
-              </button>
-            </form>
-          </section>
-
+          <AdminSiteContent />
           <div className="admin-dashboard-grid">
             <section
               className="admin-editor"

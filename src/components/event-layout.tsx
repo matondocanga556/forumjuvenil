@@ -4,7 +4,7 @@ import { Menu, X, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import fullLogo from "@/assets/drive-logos/forum-juvenil-logo-completo.png";
 import { PartnersShowcase } from "@/components/partners-showcase";
-import { event } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 
 export function EventLayout({
   children,
@@ -13,6 +13,7 @@ export function EventLayout({
   children: ReactNode;
   showPartnerBand?: boolean;
 }) {
+  const { event } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
 

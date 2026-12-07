@@ -1,7 +1,8 @@
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { event } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 
 export function TicketAccessNotice() {
+  const { event } = useSiteContent();
   return (
     <div className="ticket-access-notice" role="note" aria-label="Acesso gratuito ao evento">
       <ShieldCheck size={19} aria-hidden="true" />

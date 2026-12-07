@@ -5,6 +5,7 @@ import { ParticipationForm } from "@/components/participation-form";
 import { pageHead } from "@/lib/page-head";
 import registrationCover from "@/assets/drive-backgrounds/03_participantes.jpg";
 import participationPhoto from "@/assets/drive-backgrounds/07_porque_participar.jpg";
+import { useSiteContent } from "@/lib/site-content";
 
 export const Route = createFileRoute("/inscricao")({
   head: () =>
@@ -16,12 +17,13 @@ export const Route = createFileRoute("/inscricao")({
 });
 
 function Registration() {
+  const content = useSiteContent();
   return (
     <EventLayout>
       <EventCover
-        eyebrow="INSCRIÇÃO DE PARTICIPANTES"
-        title="Faça parte do Fórum"
-        description="Esta página destina-se à inscrição nas actividades. Entrada gratuita mediante inscrição e reserva do ingresso."
+        eyebrow={content.pages.registration.eyebrow}
+        title={content.pages.registration.title}
+        description={content.pages.registration.description}
         backgroundImage={registrationCover}
       />
       <section className="page-width registration-layout">
@@ -38,13 +40,7 @@ function Registration() {
             Conexões. Futuro.
           </h2>
           <ul className="benefits participant-benefits">
-            {[
-              "Formação prática em competências digitais",
-              "Contacto com especialistas e empresas",
-              "Networking e mentoria",
-              "Certificado nas actividades elegíveis",
-              "Visibilidade para o seu projecto",
-            ].map((benefit) => (
+            {content.registrationBenefits.map((benefit) => (
               <li key={benefit}>{benefit}</li>
             ))}
           </ul>

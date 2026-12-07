@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EventLayout } from "@/components/event-layout";
 import { EventCover } from "@/components/event-cover";
-import { dimensions, formats } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/page-head";
 import aboutCover from "@/assets/drive-backgrounds/05_o_que_e_forum.jpg";
 import aboutSectionPhoto from "@/assets/drive-backgrounds/06_porque_forum.jpg";
@@ -16,12 +16,14 @@ export const Route = createFileRoute("/sobre")({
 });
 
 function About() {
+  const content = useSiteContent();
+  const { dimensions, formats } = content;
   return (
     <EventLayout>
       <EventCover
-        eyebrow="O FÓRUM"
-        title="Jovens conectados, informados e responsáveis"
-        description="Plataforma nacional de aprendizagem, inovação e participação juvenil."
+        eyebrow={content.pages.about.eyebrow}
+        title={content.pages.about.title}
+        description={content.pages.about.description}
         backgroundImage={aboutCover}
       />
       <section

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { EventLayout } from "@/components/event-layout";
 import { EventCover } from "@/components/event-cover";
-import { invitedInstitutions, event } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/page-head";
 import partnersCover from "@/assets/drive-backgrounds/04_patrocinadores.jpg";
 
@@ -16,45 +16,52 @@ export const Route = createFileRoute("/parceiros")({
 });
 
 function Partners() {
+  const content = useSiteContent();
+  const invitedInstitutions = content.invitedInstitutions;
+  const categoryGroups = [
+    ["realization", "Realização"],
+    ["sponsor", "Patrocinadores"],
+    ["partner", "Parceiros"],
+    ["institutional", "Apoio Institucional"],
+    ["support", "Apoio"],
+  ] as const;
   return (
     <EventLayout>
       <EventCover
-        eyebrow="PARCEIROS E INSTITUIÇÕES"
-        title="EMPRESAS PÚBLICAS E PRIVADAS"
-        description="Instituições convidadas a integrar o Fórum como prelectores, parceiros e entidades de apoio."
+        eyebrow={content.pages.partners.eyebrow}
+        title={content.pages.partners.title}
+        description={content.pages.partners.description}
         backgroundImage={partnersCover}
       />
       <section className="page-width content-section">
         <p className="eyebrow text-secondary">CATEGORIAS DE PARTICIPAÇÃO</p>
         <div className="institution-grid organization-category-grid mt-7">
-          {[
-            [
-              "realization",
-              "Realização",
-              "ADCSA, Acção para Desenvolvimento Cultural e Social de Angola",
-            ],
-            [
-              "sponsors",
-              "Patrocinadores",
-              "Angola Telecom · Banco Atlântico · BIC Seguros · Sonangol · Unitel",
-            ],
-            [
-              "partners",
-              "Parceiros",
-              "PFRA · Jectos · ANEP · AASED · FADCOM · EMIS · ABANC · MY Tickets · UNESCO",
-            ],
-            ["institutional-support", "Apoio Institucional", "MINTTICS · MINJUSDH · MED · MESCTI"],
-            ["support", "Apoio", "Governo de Angola"],
-          ].map(([category, title, text]) => (
-            <article
-              className="institution-item organization-category-card"
-              data-category={category}
-              key={title}
-            >
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
+          {categoryGroups.map(([category, title]) => {
+            const names = content.organizations
+              .filter((organization) => organization.active && organization.category === category)
+              .sort((a, b) => a.sortOrder - b.sortOrder)
+              .map((organization) => organization.name)
+              .join(" · ");
+            if (!names) return null;
+            const cssCategory =
+              category === "sponsor"
+                ? "sponsors"
+                : category === "partner"
+                  ? "partners"
+                  : category === "institutional"
+                    ? "institutional-support"
+                    : category;
+            return (
+              <article
+                className="institution-item organization-category-card"
+                data-category={cssCategory}
+                key={title}
+              >
+                <h3>{title}</h3>
+                <p>{names}</p>
+              </article>
+            );
+          })}
         </div>
         <p className="eyebrow text-secondary mt-12">INSTITUIÇÕES CONVIDADAS</p>
         <div className="institution-grid mt-7">
@@ -83,7 +90,7 @@ function Partners() {
             <p>Compromissos e recomendações dos jovens, lidos na sessão de encerramento.</p>
             <Button asChild variant="outline">
               <a
-                href={`mailto:${event.email}?subject=Contributo%20para%20a%20Declara%C3%A7%C3%A3o%20Juvenil`}
+                href={`mailto:${content.event.email}?subject=Contributo%20para%20a%20Declara%C3%A7%C3%A3o%20Juvenil`}
               >
                 Contribuir
               </a>

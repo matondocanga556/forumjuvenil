@@ -4,7 +4,7 @@ import { Printer, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventLayout } from "@/components/event-layout";
 import { EventCover } from "@/components/event-cover";
-import { event, programme } from "@/lib/event";
+import { useSiteContent } from "@/lib/site-content";
 import { pageHead } from "@/lib/page-head";
 import programmeCover from "@/assets/drive-backgrounds/02_stands.jpg";
 export const Route = createFileRoute("/programa")({
@@ -16,14 +16,16 @@ export const Route = createFileRoute("/programa")({
   component: Programme,
 });
 function Programme() {
+  const content = useSiteContent();
+  const { event, programme } = content;
   const [dayIndex, setDayIndex] = useState(0);
   const day = programme[dayIndex];
   return (
     <EventLayout>
       <EventCover
-        eyebrow="PROGRAMA DAS ACTIVIDADES"
-        title="Dois dias para conhecer, criar e participar"
-        description="Literacia digital, cidadania, inovação e soluções para a comunidade."
+        eyebrow={content.pages.programme.eyebrow}
+        title={content.pages.programme.title}
+        description={content.pages.programme.description}
         backgroundImage={programmeCover}
       />
       <section className="page-width content-section">
