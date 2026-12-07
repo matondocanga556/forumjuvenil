@@ -21,7 +21,7 @@ function Registration() {
       <EventCover
         eyebrow="INSCRIÇÃO DE PARTICIPANTES"
         title="Faça parte do Fórum"
-        description="Esta página destina-se à inscrição nas actividades. O acesso ao evento é gratuito, mediante inscrição e reserva do ingresso na plataforma MY Tickets."
+        description="Esta página destina-se à inscrição nas actividades. Entrada gratuita mediante inscrição e reserva do ingresso."
         backgroundImage={registrationCover}
       />
       <section className="page-width registration-layout">

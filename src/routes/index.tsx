@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Participação gratuita no Fórum Juvenil 2026, mediante inscrição e reserva de ingresso na MY Tickets. 15 e 16 de Dezembro, na ENAPP. Conheça o programa e participe.",
+          "Participação gratuita no Fórum Juvenil 2026, mediante inscrição e reserva de ingresso. 15 e 16 de Dezembro, na ENAPP. Conheça o programa e participe.",
       },
       {
         property: "og:title",

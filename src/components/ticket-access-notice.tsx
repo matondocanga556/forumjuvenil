@@ -7,7 +7,7 @@ export function TicketAccessNotice() {
       <ShieldCheck size={19} aria-hidden="true" />
       <div className="ticket-access-copy">
         <strong>ACESSO LIVRE</strong>
-        <p>Entrada gratuita mediante inscrição e reserva do ingresso na plataforma MY Tickets.</p>
+        <p>Entrada gratuita mediante inscrição e reserva do ingresso.</p>
       </div>
       <a
         className="ticket-access-action"

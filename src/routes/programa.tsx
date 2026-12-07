@@ -69,8 +69,8 @@ function Programme() {
           <div>
             <h2>Garanta o seu lugar</h2>
             <p>
-              Entrada gratuita, mediante inscrição e reserva do ingresso na plataforma MY Tickets.
-              Certificado de participação nas actividades elegíveis.
+              Entrada gratuita, mediante inscrição e reserva do ingresso. Certificado de
+              participação nas actividades elegíveis.
             </p>
           </div>
           <Button asChild>
