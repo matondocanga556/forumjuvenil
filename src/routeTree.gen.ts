@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminconsoleRouteImport } from './routes/adminconsole'
 import { Route as ExpositoresRouteImport } from './routes/expositores'
 import { Route as InscricaoRouteImport } from './routes/inscricao'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as ParceirosRouteImport } from './routes/parceiros'
 import { Route as PatrocinioRouteImport } from './routes/patrocinio'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -23,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminconsoleRoute = AdminconsoleRouteImport.update({
+  id: '/adminconsole',
+  path: '/adminconsole',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExpositoresRoute = ExpositoresRouteImport.update({
   id: '/expositores',
   path: '/expositores',
@@ -31,6 +38,11 @@ const ExpositoresRoute = ExpositoresRouteImport.update({
 const InscricaoRoute = InscricaoRouteImport.update({
   id: '/inscricao',
   path: '/inscricao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParceirosRoute = ParceirosRouteImport.update({
@@ -61,8 +73,10 @@ const SobreRoute = SobreRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adminconsole': typeof AdminconsoleRoute
   '/expositores': typeof ExpositoresRoute
   '/inscricao': typeof InscricaoRoute
+  '/media': typeof MediaRoute
   '/parceiros': typeof ParceirosRoute
   '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -71,8 +85,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adminconsole': typeof AdminconsoleRoute
   '/expositores': typeof ExpositoresRoute
   '/inscricao': typeof InscricaoRoute
+  '/media': typeof MediaRoute
   '/parceiros': typeof ParceirosRoute
   '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -82,8 +98,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adminconsole': typeof AdminconsoleRoute
   '/expositores': typeof ExpositoresRoute
   '/inscricao': typeof InscricaoRoute
+  '/media': typeof MediaRoute
   '/parceiros': typeof ParceirosRoute
   '/patrocinio': typeof PatrocinioRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -94,8 +112,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/adminconsole'
     | '/expositores'
     | '/inscricao'
+    | '/media'
     | '/parceiros'
     | '/patrocinio'
     | '/privacidade'
@@ -104,8 +124,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/adminconsole'
     | '/expositores'
     | '/inscricao'
+    | '/media'
     | '/parceiros'
     | '/patrocinio'
     | '/privacidade'
@@ -114,8 +136,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/adminconsole'
     | '/expositores'
     | '/inscricao'
+    | '/media'
     | '/parceiros'
     | '/patrocinio'
     | '/privacidade'
@@ -125,8 +149,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminconsoleRoute: typeof AdminconsoleRoute
   ExpositoresRoute: typeof ExpositoresRoute
   InscricaoRoute: typeof InscricaoRoute
+  MediaRoute: typeof MediaRoute
   ParceirosRoute: typeof ParceirosRoute
   PatrocinioRoute: typeof PatrocinioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -143,6 +169,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adminconsole': {
+      id: '/adminconsole'
+      path: '/adminconsole'
+      fullPath: '/adminconsole'
+      preLoaderRoute: typeof AdminconsoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/expositores': {
       id: '/expositores'
       path: '/expositores'
@@ -155,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/inscricao'
       fullPath: '/inscricao'
       preLoaderRoute: typeof InscricaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parceiros': {
@@ -197,8 +237,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminconsoleRoute: AdminconsoleRoute,
   ExpositoresRoute: ExpositoresRoute,
   InscricaoRoute: InscricaoRoute,
+  MediaRoute: MediaRoute,
   ParceirosRoute: ParceirosRoute,
   PatrocinioRoute: PatrocinioRoute,
   PrivacidadeRoute: PrivacidadeRoute,

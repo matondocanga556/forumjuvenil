@@ -14,6 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { EventLayout } from "@/components/event-layout";
 import { PartnersShowcase } from "@/components/partners-showcase";
+import { MediaPreview } from "@/components/media-preview";
+import { TicketAccessNotice } from "@/components/ticket-access-notice";
 import hero from "@/assets/drive-backgrounds/01_oficial.jpg";
 import { dimensions, event, formats } from "@/lib/event";
 export const Route = createFileRoute("/")({
@@ -23,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Jovens conectados, informados e responsáveis para um futuro digital inclusivo. 15 e 16 de Dezembro de 2026. Conheça o programa, inscreva-se e apoie a formação de 1.000 jovens.",
+          "Participação gratuita no Fórum Juvenil 2026, mediante inscrição e reserva de ingresso na MY Tickets. 15 e 16 de Dezembro, na ENAPP. Conheça o programa e participe.",
       },
       {
         property: "og:title",
@@ -71,6 +73,7 @@ function Index() {
             </span>
           </div>
           <p className="hero-venue">{event.venue}</p>
+          <TicketAccessNotice />
           <div className="hero-actions">
             <Button asChild size="lg">
               <a href={event.ticketsUrl}>
@@ -226,6 +229,7 @@ function Index() {
         </div>
       </section>
       <PartnersShowcase variant="featured" />
+      <MediaPreview />
       <section className="exhibitor-band">
         <div className="page-width">
           <div>
