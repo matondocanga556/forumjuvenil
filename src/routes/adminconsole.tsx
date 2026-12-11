@@ -4,6 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 import { ArrowLeft, ImagePlus, LogOut, Pencil, Trash2, UploadCloud } from "lucide-react";
 import { MediaCard } from "@/components/media-card";
 import { AdminSiteContent } from "@/components/admin-site-content";
+import { AdminSubmissions } from "@/components/admin-submissions";
 import fullLogo from "@/assets/drive-logos/forum-juvenil-logo-completo.png";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -406,6 +407,7 @@ function AdminConsole() {
           </div>
 
           <AdminSiteContent />
+          {session?.access_token && <AdminSubmissions accessToken={session.access_token} />}
           <div className="admin-dashboard-grid">
             <section
               className="admin-editor"

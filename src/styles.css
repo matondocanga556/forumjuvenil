@@ -763,3 +763,64 @@ footer { border-top: 1px solid var(--border); background: var(--background); }
  .admin-content-section { padding: 13px; }
  .admin-site-content-form>.admin-primary-button { width: 100%; }
 }
+
+
+/* Private participant and sponsorship administration */
+.admin-submissions { min-width: 0; margin-block: 28px; border: 1px solid var(--border); border-radius: 13px; background: var(--card); padding: 23px; box-shadow: 0 10px 26px oklch(0 0 0 / .035); }
+.admin-submissions-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.admin-submissions-heading .admin-panel-heading { margin-bottom: 12px; }
+.submission-export,.submission-pagination .admin-secondary-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; }
+.submission-tabs { display: flex; gap: 7px; overflow-x: auto; border-bottom: 1px solid var(--border); margin-top: 9px; }
+.submission-tabs button { min-height: 43px; flex: 0 0 auto; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 8px 13px; color: var(--muted-foreground); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.submission-tabs button.is-active { border-bottom-color: var(--secondary); color: var(--secondary); }
+.submission-tools { display: flex; align-items: end; gap: 12px; margin-block: 17px 12px; }
+.submission-search { display: flex; min-width: min(100%,400px); flex: 1; gap: 8px; }
+.submission-search-field { display: flex; min-width: 0; min-height: 40px; flex: 1; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); padding-inline: 10px; color: var(--muted-foreground); }
+.submission-search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 12px; }
+.submission-search-field:focus-within { outline: 2px solid color-mix(in oklch,var(--secondary) 45%,transparent); outline-offset: 1px; }
+.submission-search .admin-primary-button { min-height: 40px; padding-inline: 14px; }
+.submission-status-filter { display: grid; gap: 5px; color: var(--muted-foreground); font-size: 10px; }
+.submission-status-filter select { min-height: 40px; max-width: 180px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); padding: 0 10px; color: var(--foreground); font: inherit; font-size: 12px; }
+.submission-tools .admin-refresh-button { display: inline-flex; min-height: 40px; align-items: center; gap: 6px; padding-inline: 7px; }
+.submission-summary { margin-bottom: 10px; color: var(--muted-foreground); font-size: 10px; }
+.submission-list { display: grid; gap: 12px; }
+.submission-card { min-width: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--background); padding: 16px; }
+.submission-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.submission-card-heading h3 { margin-top: 3px; overflow-wrap: anywhere; font-size: 16px; }
+.submission-card-heading p { margin-top: 3px; color: var(--muted-foreground); font-size: 11px; }
+.submission-reference { color: var(--secondary); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.submission-status { flex: 0 0 auto; border-radius: 999px; background: var(--muted); padding: 5px 9px; color: var(--muted-foreground); font-size: 10px; font-weight: 700; }
+.submission-status-confirmed,.submission-status-accepted { background: color-mix(in oklch,var(--secondary) 13%,var(--card)); color: var(--secondary); }
+.submission-status-cancelled,.submission-status-declined { background: color-mix(in oklch,var(--destructive) 10%,var(--card)); color: var(--destructive); }
+.submission-status-in_progress,.submission-status-contacted { background: color-mix(in oklch,var(--primary) 19%,var(--card)); color: var(--foreground); }
+.submission-contact { display: flex; flex-wrap: wrap; gap: 7px 17px; margin-top: 11px; color: var(--muted-foreground); font-size: 11px; }
+.submission-contact a { color: var(--secondary); overflow-wrap: anywhere; }
+.submission-details { display: grid; grid-template-columns: minmax(90px,.25fr) minmax(0,1fr); gap: 5px 12px; margin-top: 13px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 11px; line-height: 1.55; }
+.submission-details dt { color: var(--muted-foreground); }
+.submission-details dd { min-width: 0; overflow-wrap: anywhere; }
+.submission-message { white-space: pre-wrap; }
+.submission-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; border-top: 1px solid var(--border); padding-top: 11px; }
+.submission-card-footer p { min-width: 0; overflow-wrap: anywhere; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; }
+.submission-card-footer strong { color: var(--foreground); }
+.submission-edit { display: grid; gap: 12px; margin-top: 13px; border-top: 1px solid var(--border); padding-top: 13px; }
+.submission-edit .field small { color: var(--muted-foreground); text-align: right; }
+.submission-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; }
+.submission-pagination>span { color: var(--muted-foreground); font-size: 11px; }
+@media(max-width:639px) {
+ .admin-submissions { margin-block: 20px; padding: 16px; }
+ .admin-submissions-heading { flex-direction: column; }
+ .admin-submissions-heading .admin-panel-heading { margin-bottom: 0; }
+ .submission-export { align-self: stretch; }
+ .submission-tools { align-items: stretch; flex-direction: column; }
+ .submission-search { min-width: 0; }
+ .submission-search .admin-primary-button { flex: 0 0 auto; }
+ .submission-status-filter select { max-width: none; }
+ .submission-tools .admin-refresh-button { justify-content: center; border: 1px solid var(--border); border-radius: 6px; }
+ .submission-card { padding: 13px; }
+ .submission-card-heading { align-items: start; flex-direction: column-reverse; gap: 7px; }
+ .submission-details { grid-template-columns: minmax(78px,.35fr) minmax(0,1fr); gap: 5px 9px; }
+ .submission-card-footer { align-items: stretch; flex-direction: column; }
+ .submission-card-footer .admin-secondary-button { width: 100%; }
+ .submission-pagination { gap: 8px; }
+ .submission-pagination .admin-secondary-button { flex: 1; padding-inline: 8px; }
+}

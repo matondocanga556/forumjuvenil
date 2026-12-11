@@ -62,6 +62,21 @@ export type Database = {
         }
         Relationships: []
       }
+      media_admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       participant_registrations: {
         Row: {
           consent: boolean
@@ -81,6 +96,10 @@ export type Database = {
           sheets_synced_at: string | null
           workshops: string[]
           youth_network: boolean
+          admin_notes: string
+          admin_status: string
+          admin_updated_at: string
+          admin_updated_by: string | null
         }
         Insert: {
           consent: boolean
@@ -100,6 +119,10 @@ export type Database = {
           sheets_synced_at?: string | null
           workshops?: string[]
           youth_network?: boolean
+          admin_notes?: string
+          admin_status?: string
+          admin_updated_at?: string
+          admin_updated_by?: string | null
         }
         Update: {
           consent?: boolean
@@ -119,6 +142,10 @@ export type Database = {
           sheets_synced_at?: string | null
           workshops?: string[]
           youth_network?: boolean
+          admin_notes?: string
+          admin_status?: string
+          admin_updated_at?: string
+          admin_updated_by?: string | null
         }
         Relationships: []
       }
@@ -136,6 +163,10 @@ export type Database = {
           reference: string
           sheets_error: string | null
           sheets_synced_at: string | null
+          admin_notes: string
+          admin_status: string
+          admin_updated_at: string
+          admin_updated_by: string | null
         }
         Insert: {
           consent: boolean
@@ -150,6 +181,10 @@ export type Database = {
           reference: string
           sheets_error?: string | null
           sheets_synced_at?: string | null
+          admin_notes?: string
+          admin_status?: string
+          admin_updated_at?: string
+          admin_updated_by?: string | null
         }
         Update: {
           consent?: boolean
@@ -164,6 +199,10 @@ export type Database = {
           reference?: string
           sheets_error?: string | null
           sheets_synced_at?: string | null
+          admin_notes?: string
+          admin_status?: string
+          admin_updated_at?: string
+          admin_updated_by?: string | null
         }
         Relationships: []
       }
